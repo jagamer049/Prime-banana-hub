@@ -1,0 +1,71 @@
+-- Prime Banana Hub | Dead Rails
+
+-- Load original Ringta (for real working features)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/erewe23/deadrailsring.github.io/refs/heads/main/ringta.lua"))()
+
+-- Wait for Ringta to load
+task.wait(2.5)
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Prime Banana Hub",
+   LoadingTitle = "Prime Banana Hub",
+   LoadingSubtitle = "Dead Rails",
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "PrimeBananaHub",
+      FileName = "Config"
+   },
+   KeySystem = false
+})
+
+local CombatTab = Window:CreateTab("Combat", 4483362458)
+local FarmTab = Window:CreateTab("Farming", 4483362458)
+local TeleportTab = Window:CreateTab("Teleports", 4483362458)
+local ESPTab = Window:CreateTab("ESP", 4483362458)
+local MovementTab = Window:CreateTab("Movement", 4483362458)
+local MiscTab = Window:CreateTab("Misc", 4483362458)
+
+-- Combat
+CombatTab:CreateToggle({Name = "🔪 Kill Aura", CurrentValue = false, Callback = function(v) getgenv().KillAura = v end})
+CombatTab:CreateToggle({Name = "🔫 Gun Aura", CurrentValue = false, Callback = function(v) getgenv().GunAura = v end})
+CombatTab:CreateToggle({Name = "⚔️ Auto Swing", CurrentValue = false, Callback = function(v) getgenv().AutoSwing = v end})
+
+-- Farming
+FarmTab:CreateToggle({Name = "💰 Auto Bonds", CurrentValue = false, Callback = function(v) getgenv().AutoBonds = v end})
+FarmTab:CreateToggle({Name = "📦 Auto Bring Items", CurrentValue = false, Callback = function(v) getgenv().BringItems = v end})
+FarmTab:CreateToggle({Name = "❤️ Auto Heal", CurrentValue = false, Callback = function(v) getgenv().AutoHeal = v end})
+
+-- Teleports
+TeleportTab:CreateButton({Name = "🏰 TP to Castle", Callback = function() end})
+TeleportTab:CreateButton({Name = "🏭 TP to Tesla Lab", Callback = function() end})
+TeleportTab:CreateButton({Name = "🏠 TP to Sterling", Callback = function() end})
+TeleportTab:CreateButton({Name = "⛓️ TP to Stillwater Prison", Callback = function() end})
+TeleportTab:CreateButton({Name = "🚂 TP to Train", Callback = function() end})
+TeleportTab:CreateButton({Name = "🏚️ TP to Barn/Fort", Callback = function() end})
+
+-- ESP
+ESPTab:CreateToggle({Name = "👤 Player ESP", CurrentValue = false, Callback = function(v) getgenv().PlayerESP = v end})
+ESPTab:CreateToggle({Name = "📦 Item ESP", CurrentValue = false, Callback = function(v) getgenv().ItemESP = v end})
+
+-- Movement
+MovementTab:CreateSlider({Name = "🏃 WalkSpeed", Range = {16, 250}, Increment = 1, CurrentValue = 16, Callback = function(v)
+    local hum = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("Humanoid")
+    if hum then hum.WalkSpeed = v end
+end})
+
+MovementTab:CreateToggle({Name = "🛡️ NoClip", CurrentValue = false, Callback = function(v) getgenv().NoClip = v end})
+MovementTab:CreateToggle({Name = "✈️ Fly", CurrentValue = false, Callback = function(v) getgenv().Fly = v end})
+
+-- Misc
+MiscTab:CreateToggle({Name = "🌟 Fullbright", CurrentValue = false, Callback = function(v) getgenv().Fullbright = v end})
+MiscTab:CreateToggle({Name = "🛡️ Anti Ragdoll", CurrentValue = false, Callback = function(v) getgenv().AntiRagdoll = v end})
+
+Rayfield:Notify({
+   Title = "Prime Banana Hub",
+   Content = "Loaded Successfully!\nRingta features are active.",
+   Duration = 6,
+})
+
+print("✅ Prime Banana Hub Loaded")
